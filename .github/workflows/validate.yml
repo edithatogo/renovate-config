@@ -4,6 +4,12 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  workflow_call:
+    inputs:
+      config-path:
+        type: string
+        required: true
+        description: Repository-local Renovate JSON configuration path
 permissions:
   contents: read
 jobs:
@@ -18,6 +24,32 @@ jobs:
         with:
           node-version: '24.22.0'
       - name: Install exact validator
+        working-directory: ${{ runner.temp }}
         run: npm install --global renovate@44.166.0
       - name: Validate every preset
-        run: bash scripts/validate.sh
+        if: github.repository == 'edithatogo/renovate-config' && inputs.config-path == ''
+        run: |
+          bash tests/test-validate.sh
+          bash scripts/validate.sh
+      - name: Validate consumer configuration
+        if: github.repository != 'edithatogo/renovate-config' || inputs.config-path != ''
+        env:
+          CONFIG_PATH: ${{ inputs.config-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$CONFIG_PATH" in
+            renovate.json|.github/renovate.json|renovate.json5|.github/renovate.json5|.renovaterc|.renovaterc.json|.renovaterc.json5) ;;
+            *) echo 'Unsupported Renovate configuration path' >&2; exit 2 ;;
+          esac
+          source="$GITHUB_WORKSPACE/$CONFIG_PATH"
+          if [[ ! -f "$source" || -L "$source" || "$(realpath -- "$source")" != "$source" ]]; then
+            echo 'Missing or non-local Renovate configuration' >&2
+            exit 2
+          fi
+          scratch=$(mktemp -d)
+          trap 'rm -rf -- "$scratch"' EXIT
+          filename=$(basename -- "$source")
+          cp -- "$source" "$scratch/$filename"
+          cd "$scratch"
+          renovate-config-validator --strict --no-global "./$filename"
