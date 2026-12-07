@@ -16,7 +16,7 @@ Use the Node and exact Renovate validator versions selected by [the validation w
 bash scripts/validate.sh
 ```
 
-The script validates every root JSON preset with `renovate-config-validator --strict`. Inspect its output for all changed presets. Retain valid JSON and current schema conventions; configuration syntax validation does not by itself prove a proposed matcher affects only the intended dependencies.
+The script validates every root JSON preset with `renovate-config-validator --strict --no-global` in repository mode. Run `bash tests/test-validate.sh` for the wrapper's synthetic fail-closed regression cases. The reusable workflow in the README provides the same pinned native CLI for consumer configurations; retain actual hosted reconfigure/run evidence separately for inherited preset resolution. Inspect its output for all changed presets. Retain valid JSON and current schema conventions; configuration syntax validation does not by itself prove a proposed matcher affects only the intended dependencies.
 
 For matching rules, provide representative positive and negative examples, including names or version fields that must remain unaffected. Explain scheduling, grouping, update-type, automerge and permission impacts. Preserve separately reviewable major upgrades and existing platform checks. A preset change can affect many repositories, so keep unrelated policy changes separate and document compatibility consequences.
 
