@@ -9,10 +9,34 @@ This repository uses Conductor and pins its upstream plugin at
 `git submodule update --init --recursive`; Renovate proposes future gitlink
 updates for review.
 
+## Agent skill dependencies
+
+Native APM dependencies, submodules under `.agents/plugins/` or `.agents/skills/`,
+Conductor/Ponytail submodules under `.repo-tools/`, and the official
+`@dietrichgebert/ponytail` npm package remain eligible for update PRs. Late package
+rules turn off both Renovate and platform automerge for these dependencies,
+including digest/pin/patch updates. Installation checks and independent agent
+review can qualify promotion through the consumer's existing merge process;
+no extra human reviewer is required.
+
+Renovate owns these dependency updates. Consumers that restrict
+`enabledManagers` must include `git-submodules`, `apm` or `npm` for the forms they
+use. Native APM is discovered from `apm.yml`/`apm.yaml`; this preset adds no custom
+package manager or installer. A PR must reconcile the source revision, lock and
+any locally adapted skill files, then install the pinned result in each runtime.
+Separate host/plugin installations are not refreshed by merging a dependency PR.
+
+Register skills at other submodule paths with a consumer `matchDepNames` rule.
+Consumer package rules run after inherited rules and can override these defaults;
+keep any automerge opt-in narrow and backed by the repository's actual checks.
+The shared contract and rollout are tracked in
+[repository-standards](https://github.com/edithatogo/repository-standards/tree/main/conductor/tracks/skill_dependency_updates_20261216).
+
 ## Validation
 
 The existing workflow validates root presets in repository mode with the exact
-pinned native Renovate validator. Consumers may opt into the same read-only
+pinned native Renovate validator and tests policy precedence using Renovate's
+own rule matcher. Consumers may opt into the same read-only
 workflow on configuration changes after this revision is qualified:
 
 ```yaml
