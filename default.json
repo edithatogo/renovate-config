@@ -59,6 +59,29 @@
       "description": "Group GitHub Actions updates",
       "matchManagers": ["github-actions"],
       "groupName": "github-actions"
+    },
+    {
+      "description": "Keep agent skill submodules behind installation checks and independent review",
+      "matchManagers": ["git-submodules"],
+      "matchDepNames": [
+        "/(^|/)\\.agents/(plugins|skills)/.+$/",
+        "/(^|/)\\.repo-tools/(conductor|ponytail)$/"
+      ],
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Keep native APM updates behind installation checks and independent review",
+      "matchManagers": ["apm"],
+      "automerge": false,
+      "platformAutomerge": false
+    },
+    {
+      "description": "Keep the official Ponytail package behind installation checks and independent review",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["@dietrichgebert/ponytail"],
+      "automerge": false,
+      "platformAutomerge": false
     }
   ]
 }

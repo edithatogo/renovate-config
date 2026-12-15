@@ -25,3 +25,25 @@ Refs edithatogo/repository-standards#2; no preset policy or automerge changes.
 - [ ] Reconcile StepSecurity #14 separately: its competing Dependabot addition cannot be integrated as-is and its overlapping validator hunk must be reviewed against the receiving version. Preserve independently warranted hardening.
 
 Pinned native toolchain unchanged. Local npm DNS unavailable; no full native validation, git-note attachment, provider activation, consumer rollout, or manual phase verification claimed.
+
+## 16 December 2026 — agent skill update policy
+
+The owner authorized implementation of the recommendations in
+[the central skill-dependency track](https://github.com/edithatogo/repository-standards/tree/main/conductor/tracks/skill_dependency_updates_20261216).
+The [bounded specification](../../../codev/specs/2-agent-skill-updates.md),
+[plan](../../../codev/plans/2-agent-skill-updates.md) and
+[review](../../../codev/reviews/2-agent-skill-updates.md) own this preset increment.
+
+- [x] Protect agent skill dependency updates from inherited digest/pin/patch
+  automerge using native Renovate rules and a native rule-matching regression.
+- [x] Verify strict native validation and effective rule precedence locally:
+  Renovate 44.166.0 with native RE2; all three presets and 4/4 policy tests pass;
+  the unchanged baseline fails 2/4 policy tests.
+- [x] Receive independent root review of the source published as
+  `b2942473624d498bbe1bc22c12abf6520530489f`:
+  no findings and independent native policy rerun, 4/4 pass.
+- [ ] Receive exact-head hosted checks before merging.
+
+Existing programme and consumer acceptance remain separate. This increment
+requires no additional human reviewer; independent agent review and receiving
+repository checks apply.

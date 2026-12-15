@@ -36,6 +36,7 @@ jobs:
         run: |
           bash tests/test-validate.sh
           bash scripts/validate.sh
+          NODE_PATH="$(npm root -g)" node --test tests/test-agent-skill-policy.mjs
       - name: Validate consumer configuration
         if: github.repository != 'edithatogo/renovate-config' || inputs.config-path != ''
         env:
