@@ -6,7 +6,10 @@
 - [x] Add narrow late overrides to the existing default preset.
 - [x] Run strict native configuration validation and the rule-regression check
   in the existing workflow; document consumer overrides and installation limits.
-- [ ] Receive independent review and exact-head hosted checks before merging.
+- [x] Receive independent root review of the source published as
+  `b2942473624d498bbe1bc22c12abf6520530489f`:
+  no findings; native policy tests independently rerun, 4/4 pass.
+- [ ] Receive exact-head hosted checks before merging.
 
 No production updater, credential or host plugin installation is introduced.
 

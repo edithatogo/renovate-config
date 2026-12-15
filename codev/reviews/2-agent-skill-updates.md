@@ -30,6 +30,13 @@ fallback warning. RE2 was then built and both the baseline and final tests were
 run with the native engine; the final validator run has no fallback warning.
 All three root JSON presets and the existing wrapper controls pass.
 
+The root integrator independently reviewed local commit
+`6feef071458467bb6ad7eceb19fe60022405fe3f` (rules, documentation, CI and native
+tests), found no issues and reran the native policy tests: 4/4 pass. That exact
+tree, `a190f9c1c5b1fbb063b2dffa36fb3dbdd7db7d03`, is published in
+`b2942473624d498bbe1bc22c12abf6520530489f`. The follow-up only records that
+review and the publication mapping in these documents and the Conductor plan.
+
 These checks prove local policy matching and precedence, not installed provider
-access, a future scheduled bot run or consumer installation. Independent review
-and exact-head hosted checks remain required before merging.
+access, a future scheduled bot run or consumer installation. Exact-head hosted
+checks remain required before merging.

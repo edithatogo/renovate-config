@@ -39,7 +39,10 @@ The [bounded specification](../../../codev/specs/2-agent-skill-updates.md),
 - [x] Verify strict native validation and effective rule precedence locally:
   Renovate 44.166.0 with native RE2; all three presets and 4/4 policy tests pass;
   the unchanged baseline fails 2/4 policy tests.
-- [ ] Receive independent review and exact-head hosted checks before merging.
+- [x] Receive independent root review of the source published as
+  `b2942473624d498bbe1bc22c12abf6520530489f`:
+  no findings and independent native policy rerun, 4/4 pass.
+- [ ] Receive exact-head hosted checks before merging.
 
 Existing programme and consumer acceptance remain separate. This increment
 requires no additional human reviewer; independent agent review and receiving
