@@ -47,3 +47,23 @@ The [bounded specification](../../../codev/specs/2-agent-skill-updates.md),
 Existing programme and consumer acceptance remain separate. This increment
 requires no additional human reviewer; independent agent review and receiving
 repository checks apply.
+
+## 16 December 2026 — routine dependency cooldown
+
+The owner authorized the bounded security/community increment through
+repository-standards F03. The [specification](../../../codev/specs/3-dependency-cooldown.md),
+[plan](../../../codev/plans/3-dependency-cooldown.md) and
+[review](../../../codev/reviews/3-dependency-cooldown.md) track this preset change.
+
+- [x] Add native npm/PyPI/crate three-day release-age presets, preserve immediate
+  vulnerability fixes, agent-skill review and the explicit CareOps opt-out.
+- [x] Observe the unchanged baseline failing 2/4 new native behavior tests; the
+  candidate passes 4/4, including missing timestamps and supported exceptions.
+- [x] Complete strict native validation of all three presets, wrapper controls,
+  all eight policy tests and diff checks with Renovate 44.166.0/native RE2.
+- [x] Receive independent root source review: no material defect.
+- [ ] Receive exact-head hosted checks and receiving-main verification.
+
+No provider, credential or second dependency-update owner is added. Receiving
+these preset changes does not certify malware-free packages or complete estate
+rollout; existing F03 runtime, receiving and native-alert closure gates remain.

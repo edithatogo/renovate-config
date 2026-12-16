@@ -17,6 +17,7 @@
       "matchPackageNames": [
         "*"
       ],
+      "minimumReleaseAge": null,
       "automerge": false
     },
     {
