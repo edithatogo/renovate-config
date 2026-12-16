@@ -9,6 +9,31 @@ This repository uses Conductor and pins its upstream plugin at
 `git submodule update --init --recursive`; Renovate proposes future gitlink
 updates for review.
 
+## Routine dependency cooldown
+
+The shared preset uses Renovate's native
+[`security:minimumReleaseAge` presets](https://docs.renovatebot.com/presets-security/)
+for npm, PyPI and crates.io: supported version updates wait three days after
+release before branch creation. A missing release timestamp keeps those updates
+pending. Vulnerability fixes explicitly bypass the cooldown and retain
+Renovate's immediate, unscheduled security-update handling; existing review and
+required-check policies still apply.
+
+This delay gives advisory and malware-analysis services time to identify some
+newly published malicious packages. It does not inspect package contents or
+prove that an older package is safe. The native presets exclude pinning,
+replacement, lockfile maintenance, bump, lockfile-update and rollback operations
+that cannot enforce the age check, and add a PR warning. Lockfile resolution can
+also select transitive dependencies independently; use the package manager's
+supported controls and dependency scans for that surface. GitHub Actions,
+submodules and other datasources receive no new age requirement. See Renovate's
+[release-age behavior and limits](https://docs.renovatebot.com/key-concepts/minimum-release-age/).
+
+`careops-dev.json` remains an explicit development-first exception: extending it
+after this preset removes the age wait while retaining verification and disabled
+automerge. Consumers can similarly override inherited rules, so qualifying the
+effective provider configuration remains part of rollout.
+
 ## Agent skill dependencies
 
 Native APM dependencies, submodules under `.agents/plugins/` or `.agents/skills/`,
