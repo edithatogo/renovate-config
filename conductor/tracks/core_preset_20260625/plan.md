@@ -67,3 +67,28 @@ repository-standards F03. The [specification](../../../codev/specs/3-dependency-
 No provider, credential or second dependency-update owner is added. Receiving
 these preset changes does not certify malware-free packages or complete estate
 rollout; existing F03 runtime, receiving and native-alert closure gates remain.
+
+## 20 December 2026 — preserve separate skill update proposals
+
+The non-major grouping introduced by [PR #20](https://github.com/edithatogo/renovate-config/pull/20)
+caused Renovate to close the standalone native APM candidate
+[repository-standards #625](https://github.com/edithatogo/repository-standards/pull/625)
+and queue it in the general dependency group. The existing skill rules retained
+their automerge holds but inherited the new group name and slug.
+
+- [x] Reproduce inherited grouping with native rule matching; cover both actual
+  pilot sources, selected skill submodules and the official Ponytail package.
+- [x] Clear both grouping fields in the existing source-hold rules, preserving
+  ordinary dependency grouping, GitHub Actions grouping and consumer CLI groups.
+- [x] Run native regression and wrapper controls and receive independent source
+  review: unchanged preset fails the grouping test; candidate and independent
+  rerun pass all 10 native policy/cooldown tests with 45.38.0/native RE2.
+- [ ] Publish the focused repair PR and pass the unchanged hosted 44.166.0 gate.
+- [ ] Receive exact-head hosted checks and verify the repaired consumer proposal.
+
+The local strict 45.38.0 validator exits 1 on the existing
+`dependencyDashboard: true` migration in both baseline and candidate. This
+newer-version check is not a pass and does not replace the pinned receiving gate.
+
+This is a follow-through repair of the existing agent-skill policy. The central
+skill-dependency track owns consumer reception and the first native bot update.

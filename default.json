@@ -112,6 +112,8 @@
         "/(^|/)\\.agents/(plugins|skills)/.+$/",
         "/(^|/)\\.repo-tools/(conductor|ponytail)$/"
       ],
+      "groupName": null,
+      "groupSlug": null,
       "automerge": false,
       "platformAutomerge": false
     },
@@ -120,6 +122,8 @@
       "matchManagers": [
         "apm"
       ],
+      "groupName": null,
+      "groupSlug": null,
       "automerge": false,
       "platformAutomerge": false
     },
@@ -131,6 +135,8 @@
       "matchPackageNames": [
         "@dietrichgebert/ponytail"
       ],
+      "groupName": null,
+      "groupSlug": null,
       "automerge": false,
       "platformAutomerge": false
     }
