@@ -14,7 +14,7 @@
   ],
   "prHourlyLimit": 2,
   "prConcurrentLimit": 2,
-  "rebaseWhen": "conflicted",
+  "rebaseWhen": "behind-base-branch",
   "rangeStrategy": "auto",
   "labels": [
     "dependencies"
@@ -70,9 +70,10 @@
     {
       "description": "Automerge low-risk immutable updates after required checks",
       "matchUpdateTypes": [
-        "digest",
+        "minor",
+        "patch",
         "pin",
-        "patch"
+        "digest"
       ],
       "automerge": true,
       "automergeType": "pr",
