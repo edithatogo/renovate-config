@@ -9,19 +9,30 @@
   "dependencyDashboard": true,
   "configMigration": true,
   "timezone": "Australia/Sydney",
-  "schedule": ["before 6am on Monday"],
+  "schedule": [
+    "before 6am on Monday"
+  ],
   "prHourlyLimit": 2,
-  "prConcurrentLimit": 5,
-  "rebaseWhen": "behind-base-branch",
+  "prConcurrentLimit": 2,
+  "rebaseWhen": "conflicted",
   "rangeStrategy": "auto",
-  "labels": ["dependencies"],
-  "vulnerabilityAlerts": {"enabled": true, "minimumReleaseAge": null},
+  "labels": [
+    "dependencies"
+  ],
+  "vulnerabilityAlerts": {
+    "enabled": true,
+    "minimumReleaseAge": null
+  },
   "osvVulnerabilityAlerts": true,
-  "git-submodules": {"enabled": true},
+  "git-submodules": {
+    "enabled": true
+  },
   "customManagers": [
     {
       "customType": "regex",
-      "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
       "matchStrings": [
         "TYPST_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?",
         "typst-version:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
@@ -32,16 +43,24 @@
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": ["TYPSTYLE_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"],
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "TYPSTYLE_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+      ],
       "depNameTemplate": "typstyle-rs/typstyle",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^v?(?<version>.*)$"
     },
     {
       "customType": "regex",
-      "managerFilePatterns": ["/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"],
-      "matchStrings": ["TECTONIC_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"],
+      "managerFilePatterns": [
+        "/(^|/)\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "TECTONIC_VERSION:\\s*[\"']?(?<currentValue>\\d+\\.\\d+\\.\\d+)[\"']?"
+      ],
       "depNameTemplate": "tectonic-typesetting/tectonic",
       "datasourceTemplate": "github-releases",
       "extractVersionTemplate": "^tectonic@(?<version>.*)$"
@@ -50,24 +69,45 @@
   "packageRules": [
     {
       "description": "Automerge low-risk immutable updates after required checks",
-      "matchUpdateTypes": ["digest", "pin", "patch"],
+      "matchUpdateTypes": [
+        "digest",
+        "pin",
+        "patch"
+      ],
       "automerge": true,
       "automergeType": "pr",
       "platformAutomerge": true
     },
     {
       "description": "Keep major updates independently reviewable",
-      "matchUpdateTypes": ["major"],
+      "matchUpdateTypes": [
+        "major"
+      ],
       "dependencyDashboardApproval": true
     },
     {
+      "description": "Group all non-major updates into one PR per cycle to reduce PR churn",
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "all non-major dependencies",
+      "groupSlug": "all-non-major"
+    },
+    {
       "description": "Group GitHub Actions updates",
-      "matchManagers": ["github-actions"],
+      "matchManagers": [
+        "github-actions"
+      ],
       "groupName": "github-actions"
     },
     {
       "description": "Keep agent skill submodules behind installation checks and independent review",
-      "matchManagers": ["git-submodules"],
+      "matchManagers": [
+        "git-submodules"
+      ],
       "matchDepNames": [
         "/(^|/)\\.agents/(plugins|skills)/.+$/",
         "/(^|/)\\.repo-tools/(conductor|ponytail)$/"
@@ -77,14 +117,20 @@
     },
     {
       "description": "Keep native APM updates behind installation checks and independent review",
-      "matchManagers": ["apm"],
+      "matchManagers": [
+        "apm"
+      ],
       "automerge": false,
       "platformAutomerge": false
     },
     {
       "description": "Keep the official Ponytail package behind installation checks and independent review",
-      "matchManagers": ["npm"],
-      "matchPackageNames": ["@dietrichgebert/ponytail"],
+      "matchManagers": [
+        "npm"
+      ],
+      "matchPackageNames": [
+        "@dietrichgebert/ponytail"
+      ],
       "automerge": false,
       "platformAutomerge": false
     }
