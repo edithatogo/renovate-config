@@ -40,3 +40,46 @@ review and the publication mapping in these documents and the Conductor plan.
 These checks prove local policy matching and precedence, not installed provider
 access, a future scheduled bot run or consumer installation. Exact-head hosted
 checks remain required before merging.
+
+## Grouping repair — 20 December 2026
+
+Base: `93eb168d1bbfc13a553ef0095c9048e2258668a5`; no open shared-preset PRs
+were present at the ownership check. [PR #20](https://github.com/edithatogo/renovate-config/pull/20)
+introduced a general non-major group. The existing skill rules disabled
+automerge but inherited that group's name and slug. The executing Renovate
+45.41.4 service consequently closed the standalone native APM
+[repository-standards #625](https://github.com/edithatogo/repository-standards/pull/625)
+and queued Authentext in the broad group.
+
+The repair adds only `groupName: null` and `groupSlug: null` to the three existing
+skill-source exceptions. It retains their matchers and both automerge holds,
+the general non-major group, the GitHub Actions group, PR limits of two and
+`rebaseWhen: conflicted`. Both fields must be cleared: Renovate regenerates an
+inherited slug when a later rule supplies a nonempty group name, but a null
+group name does not trigger that behavior. Explicit later consumer CLI groups
+therefore remain supported.
+
+The regression resolves `config:recommended` and the security presets before
+applying the complete checked-in preset with Renovate's own rule matcher. It
+covers the actual Authentext and Ponytail APM source names, selected skill
+submodules, the official npm package, unrelated-path and ordinary-package
+controls, both grouping fields, major approval and retained churn limits.
+
+Local execution used Node 24.24.0 and the central locked Renovate 45.38.0
+installation with native RE2. `PATH` and `NODE_PATH` selected that installation.
+
+| Check | Result |
+| --- | --- |
+| `node --test tests/test-agent-skill-policy.mjs`, unchanged preset | Expected failure: 5/6 pass; a Conductor digest inherits `all non-major dependencies` instead of a null group. |
+| `node --test tests/test-*.mjs`, candidate | 10/10 pass, no failures or skips. |
+| Independent native policy/cooldown rerun | 10/10 pass; source review found no defect. |
+| `bash tests/test-validate.sh` | Pass, including empty preset and validator-failure controls. |
+| `git diff --check` | Pass. |
+| `bash scripts/validate.sh`, newer 45.38.0 validator | Exit 1 for the existing `dependencyDashboard: true` migration. The unchanged baseline fails for the same migration. Not a pass. |
+
+The shared workflow still pins Renovate 44.166.0. Its exact-head hosted strict
+validation remains required; this repair does not change the validator version
+or the existing dashboard representation. Effective local matching does not
+prove hosted updater recovery. The central owning track must receive the
+repaired native source proposal and retain its actual runtime, lock, checks,
+main merge and branch-cleanup evidence.

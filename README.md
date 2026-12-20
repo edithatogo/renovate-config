@@ -44,6 +44,11 @@ including digest/pin/patch updates. Installation checks and independent agent
 review can qualify promotion through the consumer's existing merge process;
 no extra human reviewer is required.
 
+These skill source updates stay outside the general non-major dependency group:
+the exceptions clear both inherited `groupName` and `groupSlug`. Ordinary
+dependencies retain the general group, and GitHub Actions retain their dedicated
+group. Consumer rules can still group related CLI/tool declarations explicitly.
+
 Renovate owns these dependency updates. Consumers that restrict
 `enabledManagers` must include `git-submodules`, `apm` or `npm` for the forms they
 use. Native APM is discovered from `apm.yml`/`apm.yaml`; this preset adds no custom
