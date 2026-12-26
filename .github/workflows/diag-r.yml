@@ -1,6 +1,6 @@
 name: Diag R
 on:
-  workflow_dispatch:
+  push: {branches: [diag/r-actions]}
 permissions:
   contents: read
   actions: read
