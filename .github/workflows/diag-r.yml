@@ -1,0 +1,43 @@
+name: Diag R
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diag:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Summarise latest default-branch failures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          repos='rareburden-commons rarecpa rcagent recursive-absurdism reimbursement-atlas renovate-config repository-standards research-skills revalue riopa-infrastructure rulespec-nz'.split()
+          def get(p):
+              r=urllib.request.Request('https://api.github.com/'+p, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+              return json.load(urllib.request.urlopen(r))
+          for repo in repos:
+              info=get(f'repos/edithatogo/{repo}')
+              print(f"\n== {repo} private={info['private']} archived={info['archived']} default={info['default_branch']}")
+              if info['private'] or info['archived']: continue
+              runs=get(f"repos/edithatogo/{repo}/actions/runs?branch={info['default_branch']}&per_page=100")['workflow_runs']
+              seen={}
+              for run in runs: seen.setdefault(run['workflow_id'], run)
+              for run in seen.values():
+                  print(run['conclusion'] or run['status'], run['name'], '#'+str(run['run_number']), run['event'], run['head_sha'][:7], run['id'], run['created_at'][:10])
+                  if run['conclusion'] not in ('failure','cancelled','timed_out'): continue
+                  jobs=get(f"repos/edithatogo/{repo}/actions/runs/{run['id']}/jobs?per_page=100")['jobs']
+                  for job in jobs:
+                      if job['conclusion'] not in ('failure','cancelled','timed_out'): continue
+                      steps=[s['name'] for s in job.get('steps',[]) if s['conclusion'] in ('failure','cancelled','timed_out')]
+                      print('  JOB', job['conclusion'], job['name'], 'steps=', steps)
+                      try:
+                          anns=get(f"repos/edithatogo/{repo}/check-runs/{job['id']}/annotations?per_page=100")
+                          for a in anns[:12]:
+                              msg=(a.get('message') or a.get('title') or '').replace(chr(10),' | ')[:500]
+                              print('   ANN', a.get('annotation_level'), a.get('path'), a.get('start_line'), msg)
+                      except Exception as e: print('   ANNERR', e)
+          PY
