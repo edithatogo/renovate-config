@@ -103,7 +103,7 @@ test('ordinary updates retain their shared groups and churn limits', async () =>
   assert.equal(action.groupSlug, 'github-actions');
   assert.equal(config.prHourlyLimit, 2);
   assert.equal(config.prConcurrentLimit, 2);
-  assert.equal(config.rebaseWhen, 'conflicted');
+  assert.equal(config.rebaseWhen, 'behind-base-branch');
 });
 
 test('unrelated consumer rules preserve skill review and explicit adoption remains possible', async () => {
