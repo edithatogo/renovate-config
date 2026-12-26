@@ -15,7 +15,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
-          repos='rareburden-commons rarecpa rcagent recursive-absurdism reimbursement-atlas renovate-config repository-standards research-skills revalue riopa-infrastructure rulespec-nz'.split()
+          repos='rareburden-commons rcagent reimbursement-atlas renovate-config repository-standards research-skills riopa-infrastructure'.split()
           def get(p):
               r=urllib.request.Request('https://api.github.com/'+p, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
               return json.load(urllib.request.urlopen(r))
